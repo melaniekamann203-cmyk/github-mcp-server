@@ -108,8 +108,10 @@ LOG_LEVEL=info
 ⚠️ El `.env` está en `.gitignore`: **nunca lo subas a GitHub**.
 
 ### 4. Configurar el MCP server en Antigravity
-1. En Antigravity, abrí el panel del agente → menú **`...`** → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
-2. Agregá esto en `mcp_config.json` (usá la **ruta absoluta** a tu carpeta):
+1. En Antigravity abrí **Plugins** (menú de la izquierda) → pestaña **Installed** → sección **MCP Servers**.
+2. Tocá el ícono **Copy Config File Path** (al lado del **+**). Eso copia la ubicación del archivo `mcp_config.json`. En Windows suele ser `C:\Users\TU_USUARIO\.gemini\config\mcp_config.json`.
+3. Abrí ese archivo con tu editor (en VS Code: **Archivo → Abrir archivo**, pegá la ruta).
+4. Pegá esto, usando la **ruta absoluta** a tu carpeta:
 
 ```json
 {
@@ -124,9 +126,11 @@ LOG_LEVEL=info
   }
 }
 ```
-3. Guardá y refrescá. Deberían aparecer los 8 tools.
 
-> 💡 En Windows usá `/` en la ruta, o `\\` doble.
+5. Guardá. En **github-agent** tocá **⋮ → Restart**, o cerrá Antigravity del todo y abrilo de nuevo.
+6. Tiene que aparecer **github-agent** con el punto **verde** y **8 tools**.
+
+> ⚠️ Compilá antes con `npm run build`: sin la carpeta `dist` el server no arranca.
 
 ---
 
